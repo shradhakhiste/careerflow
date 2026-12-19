@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
 
 const userSchema = new mongoose.Schema(
   {
@@ -37,6 +38,17 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+
+// Hash password before saving (runs on create and when password changes)
+userSchema.pre('save', async function () {
+  if (!this.isModified('password')) return;
+  this.password = await bcrypt.hash(this.password, 10);
+});
+
+// Compare entered password with the stored hash
+userSchema.methods.comparePassword = async function (enteredPassword) {
+  return bcrypt.compare(enteredPassword, this.password);
+};
 const User = mongoose.model('User', userSchema);
 
 export default User;
