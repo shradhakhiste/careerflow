@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import { notFound } from './middleware/errorHandler.js';
 import errorHandler from './middleware/errorHandler.js';
 import adminRoutes from './routes/adminRoutes.js';
+import studentRoutes from './routes/studentRoutes.js';
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.get('/api/health', (req, res) => {
 });
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/students', studentRoutes);
 // These must come AFTER all routes
 app.use(notFound);
 app.use(errorHandler);
