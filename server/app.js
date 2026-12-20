@@ -4,6 +4,7 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { notFound } from './middleware/errorHandler.js';
 import errorHandler from './middleware/errorHandler.js';
+import adminRoutes from './routes/adminRoutes.js';
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.get('/api/health', (req, res) => {
   res.json({ message: 'CareerFlow API is running' });
 });
 app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
 // These must come AFTER all routes
 app.use(notFound);
 app.use(errorHandler);
