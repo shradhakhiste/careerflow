@@ -10,6 +10,7 @@ import recruiterRoutes from './routes/recruiterRoutes.js';
 import jobRoutes from './routes/jobRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
 import interviewRoutes from './routes/interviewRoutes.js';
+import notificationRoutes from './routes/notificationRoutes.js';
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use('/api/students', studentRoutes);app.use('/api/recruiters', recruiterRout
 app.use('/api/jobs', jobRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/interviews', interviewRoutes);
+app.use('/api/notifications', notificationRoutes);
 // These must come AFTER all routes
 app.use(notFound);
 app.use(errorHandler);

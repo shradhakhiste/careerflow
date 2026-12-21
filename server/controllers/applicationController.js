@@ -5,6 +5,7 @@ import checkEligibility from '../services/eligibility.js';
 import { canTransition, allowedNextStatuses } from '../services/applicationStatus.js';
 import ApiError from '../utils/ApiError.js';
 import asyncHandler from '../utils/asyncHandler.js';
+import { notify } from '../services/notify.js';
 
 // POST /api/applications/:jobId (student only)
 export const applyToJob = asyncHandler(async (req, res) => {
@@ -86,6 +87,7 @@ export const getJobApplications = asyncHandler(async (req, res) => {
   });
 });
 
+
 // PATCH /api/applications/:id/status (recruiter who owns the job)
 export const updateApplicationStatus = asyncHandler(async (req, res) => {
   const { status } = req.body;
@@ -102,6 +104,13 @@ export const updateApplicationStatus = asyncHandler(async (req, res) => {
     throw new ApiError(403, 'You can only update applications of your own jobs');
   }
 
+  if (status === 'interview_scheduled') {
+    throw new ApiError(
+      400,
+      'Use the interview scheduling endpoint (POST /api/interviews) to set interview_scheduled'
+    );
+  }
+
   if (!canTransition(application.status, status)) {
     throw new ApiError(
       400,
@@ -114,6 +123,12 @@ export const updateApplicationStatus = asyncHandler(async (req, res) => {
   application.status = status;
   application.statusHistory.push({ status });
   await application.save();
+
+  await notify(
+    application.student,
+    `Your application status has changed to ${status}`,
+    'status_change'
+  );
 
   res.status(200).json({
     success: true,
