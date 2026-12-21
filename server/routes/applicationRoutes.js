@@ -1,13 +1,21 @@
 import express from 'express';
-import { applyToJob } from '../controllers/applicationController.js';
+import {
+  applyToJob,
+  getMyApplications,
+  getJobApplications,
+  updateApplicationStatus,
+} from '../controllers/applicationController.js';
 import { protect } from '../middleware/auth.js';
 import requireRole from '../middleware/requireRole.js';
 
 const router = express.Router();
 
-// Only logged-in students can apply
-router.use(protect, requireRole('student'));
+// Every route here needs login. Role is checked per route.
+router.use(protect);
 
-router.post('/:jobId', applyToJob);
+router.get('/my', requireRole('student'), getMyApplications);
+router.post('/:jobId', requireRole('student'), applyToJob);
+router.get('/job/:jobId', requireRole('recruiter'), getJobApplications);
+router.patch('/:id/status', requireRole('recruiter'), updateApplicationStatus);
 
 export default router;
