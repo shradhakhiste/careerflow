@@ -5,6 +5,7 @@ import StudentDashboard from './pages/student/Dashboard.jsx';
 import RecruiterDashboard from './pages/recruiter/Dashboard.jsx';
 import AdminDashboard from './pages/admin/Dashboard.jsx';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
+import DashboardLayout from './layouts/DashboardLayout.jsx';
 
 const App = () => {
   return (
@@ -13,14 +14,28 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        <Route
+                <Route
           path="/student"
           element={
             <ProtectedRoute allowedRoles={['student']}>
-              <StudentDashboard />
+              <DashboardLayout
+                links={[
+                  { to: '/student', label: 'Overview' },
+                  { to: '/student/jobs', label: 'Jobs' },
+                  { to: '/student/applications', label: 'My Applications' },
+                  { to: '/student/interviews', label: 'Interviews' },
+                  { to: '/student/profile', label: 'Profile' },
+                ]}
+              />
             </ProtectedRoute>
           }
-        />
+        >
+                    <Route path="jobs" element={<h2 className="text-2xl font-bold">Jobs (coming soon)</h2>} />
+          <Route path="applications" element={<h2 className="text-2xl font-bold">My Applications (coming soon)</h2>} />
+          <Route path="interviews" element={<h2 className="text-2xl font-bold">Interviews (coming soon)</h2>} />
+          <Route path="profile" element={<h2 className="text-2xl font-bold">Profile (coming soon)</h2>} />
+          <Route index element={<StudentDashboard />} />
+        </Route>
 
         <Route
           path="/recruiter"
