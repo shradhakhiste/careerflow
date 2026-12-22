@@ -28,3 +28,8 @@ export const getAppliedJobIds = async () => {
   const applications = await getMyApplications();
   return applications.map((a) => a.job._id);
 };
+
+export const updateStudentProfile = async (payload) => {
+  const { data } = await api.put('/students/profile', payload);
+  return data.profile;
+};
