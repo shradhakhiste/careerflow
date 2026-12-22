@@ -35,3 +35,13 @@ export const getJobs = asyncHandler(async (req, res) => {
     jobs,
   });
 }); 
+// GET /api/jobs/mine (recruiter only, own jobs incl. closed)
+export const getMyJobs = asyncHandler(async (req, res) => {
+  const jobs = await Job.find({ recruiter: req.user._id }).sort({ createdAt: -1 });
+
+  res.status(200).json({
+    success: true,
+    count: jobs.length,
+    jobs,
+  });
+});

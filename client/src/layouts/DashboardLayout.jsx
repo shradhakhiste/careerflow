@@ -29,10 +29,10 @@ const DashboardLayout = ({ links }) => {
 
         <nav className="flex-1 space-y-1">
           {links.map((link) => (
-            <NavLink
+                        <NavLink
               key={link.to}
               to={link.to}
-              end={link.to === `/${user?.role}`}
+              end
               className={linkClass}
             >
               {link.label}

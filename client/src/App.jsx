@@ -10,6 +10,7 @@ import StudentJobs from './pages/student/Jobs.jsx';
 import StudentApplications from './pages/student/Applications.jsx';
 import StudentInterviews from './pages/student/Interviews.jsx';
 import StudentProfile from './pages/student/Profile.jsx';
+import CreateJob from './pages/recruiter/CreateJob.jsx';
 
 const App = () => {
   return (
@@ -41,14 +42,26 @@ const App = () => {
           <Route index element={<StudentDashboard />} />
         </Route>
 
-        <Route
+                <Route
           path="/recruiter"
           element={
             <ProtectedRoute allowedRoles={['recruiter']}>
-              <RecruiterDashboard />
+              <DashboardLayout
+                links={[
+                  { to: '/recruiter', label: 'Overview' },
+                  { to: '/recruiter/jobs', label: 'My Jobs' },
+                  { to: '/recruiter/jobs/new', label: 'Post a Job' },
+                  { to: '/recruiter/profile', label: 'Company Profile' },
+                ]}
+              />
             </ProtectedRoute>
           }
-        />
+        >
+          <Route index element={<RecruiterDashboard />} />
+          <Route path="jobs/new" element={<CreateJob />} />
+          <Route path="jobs" element={<h2 className="text-2xl font-bold">My Jobs (coming next)</h2>} />
+          <Route path="profile" element={<h2 className="text-2xl font-bold">Company Profile (coming soon)</h2>} />
+        </Route>
 
         <Route
           path="/admin"
