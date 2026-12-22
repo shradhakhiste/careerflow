@@ -6,6 +6,7 @@ import RecruiterDashboard from './pages/recruiter/Dashboard.jsx';
 import AdminDashboard from './pages/admin/Dashboard.jsx';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import DashboardLayout from './layouts/DashboardLayout.jsx';
+import StudentJobs from './pages/student/Jobs.jsx';
 
 const App = () => {
   return (
@@ -30,7 +31,7 @@ const App = () => {
             </ProtectedRoute>
           }
         >
-                    <Route path="jobs" element={<h2 className="text-2xl font-bold">Jobs (coming soon)</h2>} />
+                              <Route path="jobs" element={<StudentJobs />} />
           <Route path="applications" element={<h2 className="text-2xl font-bold">My Applications (coming soon)</h2>} />
           <Route path="interviews" element={<h2 className="text-2xl font-bold">Interviews (coming soon)</h2>} />
           <Route path="profile" element={<h2 className="text-2xl font-bold">Profile (coming soon)</h2>} />

@@ -14,3 +14,17 @@ export const getStudentProfile = async () => {
   const { data } = await api.get('/students/profile');
   return data.profile;
 };
+
+export const getJobs = async () => {
+  const { data } = await api.get('/jobs');
+  return data.jobs;
+};
+
+export const applyToJob = async (jobId) => {
+  const { data } = await api.post(`/applications/${jobId}`);
+  return data.application;
+};
+export const getAppliedJobIds = async () => {
+  const applications = await getMyApplications();
+  return applications.map((a) => a.job._id);
+};
