@@ -1,5 +1,5 @@
 import express from 'express';
-import { createProfile, getMyProfile } from '../controllers/studentController.js';
+import { createProfile, getMyProfile,updateProfile } from '../controllers/studentController.js';
 import { protect } from '../middleware/auth.js';
 import requireRole from '../middleware/requireRole.js';
 
@@ -10,5 +10,6 @@ router.use(protect, requireRole('student'));
 
 router.post('/profile', createProfile);
 router.get('/profile', getMyProfile);
+router.put('/profile', updateProfile);
 
 export default router;
