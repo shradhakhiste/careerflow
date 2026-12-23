@@ -14,6 +14,8 @@ import CreateJob from './pages/recruiter/CreateJob.jsx';
 import MyJobs from './pages/recruiter/MyJobs.jsx';
 import JobApplicants from './pages/recruiter/JobApplicants.jsx';
 import CompanyProfile from './pages/recruiter/CompanyProfile.jsx';
+import AdminRecruiters from './pages/admin/Recruiters.jsx';
+import AdminAnalytics from './pages/admin/Analytics.jsx';
 
 const App = () => {
   return (
@@ -68,14 +70,26 @@ const App = () => {
                     <Route path="profile" element={<CompanyProfile />} />
         </Route>
 
-        <Route
+                <Route
           path="/admin"
           element={
             <ProtectedRoute allowedRoles={['admin']}>
-              <AdminDashboard />
+              <DashboardLayout
+                links={[
+                  { to: '/admin', label: 'Overview' },
+                  { to: '/admin/recruiters', label: 'Recruiter Approvals' },
+                  { to: '/admin/analytics', label: 'Analytics' },
+                  { to: '/admin/students', label: 'Students' },
+                ]}
+              />
             </ProtectedRoute>
           }
-        />
+        >
+          <Route index element={<AdminDashboard />} />
+                    <Route path="recruiters" element={<AdminRecruiters />} />
+                   <Route path="analytics" element={<AdminAnalytics />} />
+          <Route path="students" element={<h2 className="text-2xl font-bold">Students (next)</h2>} />
+        </Route>
 
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
