@@ -45,3 +45,29 @@ export const getMyJobs = asyncHandler(async (req, res) => {
     jobs,
   });
 });
+
+// PATCH /api/jobs/:id/close (recruiter who owns the job)
+export const closeJob = asyncHandler(async (req, res) => {
+  const job = await Job.findById(req.params.id);
+
+  if (!job) {
+    throw new ApiError(404, 'Job not found');
+  }
+
+  if (job.recruiter.toString() !== req.user._id.toString()) {
+    throw new ApiError(403, 'You can only close your own jobs');
+  }
+
+  if (job.status === 'closed') {
+    throw new ApiError(400, 'Job is already closed');
+  }
+
+  job.status = 'closed';
+  await job.save();
+
+  res.status(200).json({
+    success: true,
+    message: 'Job closed successfully',
+    job,
+  });
+});
