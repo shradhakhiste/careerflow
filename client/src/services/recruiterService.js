@@ -14,3 +14,8 @@ export const getJobApplicants = async (jobId) => {
   const { data } = await api.get(`/applications/job/${jobId}`);
   return data.applications;
 };
+
+export const updateApplicationStatus = async (applicationId, status) => {
+  const { data } = await api.patch(`/applications/${applicationId}/status`, { status });
+  return data.application;
+};

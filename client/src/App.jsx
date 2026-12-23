@@ -11,6 +11,8 @@ import StudentApplications from './pages/student/Applications.jsx';
 import StudentInterviews from './pages/student/Interviews.jsx';
 import StudentProfile from './pages/student/Profile.jsx';
 import CreateJob from './pages/recruiter/CreateJob.jsx';
+import MyJobs from './pages/recruiter/MyJobs.jsx';
+import JobApplicants from './pages/recruiter/JobApplicants.jsx';
 
 const App = () => {
   return (
@@ -19,7 +21,7 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-                <Route
+        <Route
           path="/student"
           element={
             <ProtectedRoute allowedRoles={['student']}>
@@ -35,14 +37,14 @@ const App = () => {
             </ProtectedRoute>
           }
         >
-                              <Route path="jobs" element={<StudentJobs />} />
-                    <Route path="applications" element={<StudentApplications />} />
-                    <Route path="interviews" element={<StudentInterviews />} />
-                    <Route path="profile" element={<StudentProfile />} />
           <Route index element={<StudentDashboard />} />
+          <Route path="jobs" element={<StudentJobs />} />
+          <Route path="applications" element={<StudentApplications />} />
+          <Route path="interviews" element={<StudentInterviews />} />
+          <Route path="profile" element={<StudentProfile />} />
         </Route>
 
-                <Route
+        <Route
           path="/recruiter"
           element={
             <ProtectedRoute allowedRoles={['recruiter']}>
@@ -59,7 +61,8 @@ const App = () => {
         >
           <Route index element={<RecruiterDashboard />} />
           <Route path="jobs/new" element={<CreateJob />} />
-          <Route path="jobs" element={<h2 className="text-2xl font-bold">My Jobs (coming next)</h2>} />
+          <Route path="jobs" element={<MyJobs />} />
+          <Route path="jobs/:jobId" element={<JobApplicants />} />
           <Route path="profile" element={<h2 className="text-2xl font-bold">Company Profile (coming soon)</h2>} />
         </Route>
 
