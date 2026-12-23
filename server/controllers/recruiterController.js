@@ -34,3 +34,21 @@ export const getMyProfile = asyncHandler(async (req, res) => {
     profile,
   });
 });
+
+// PUT /api/recruiters/profile (recruiter only)
+export const updateProfile = asyncHandler(async (req, res) => {
+  const profile = await RecruiterProfile.findOneAndUpdate(
+    { user: req.user._id },
+    { $set: req.body },
+    {returnDocument: 'after' , runValidators: true }
+  );
+
+  if (!profile) {
+    throw new ApiError(404, 'Profile not found. Create it first');
+  }
+
+  res.status(200).json({
+    success: true,
+    profile,
+  });
+});

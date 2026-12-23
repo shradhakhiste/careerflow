@@ -13,6 +13,7 @@ import StudentProfile from './pages/student/Profile.jsx';
 import CreateJob from './pages/recruiter/CreateJob.jsx';
 import MyJobs from './pages/recruiter/MyJobs.jsx';
 import JobApplicants from './pages/recruiter/JobApplicants.jsx';
+import CompanyProfile from './pages/recruiter/CompanyProfile.jsx';
 
 const App = () => {
   return (
@@ -63,7 +64,8 @@ const App = () => {
           <Route path="jobs/new" element={<CreateJob />} />
           <Route path="jobs" element={<MyJobs />} />
           <Route path="jobs/:jobId" element={<JobApplicants />} />
-          <Route path="profile" element={<h2 className="text-2xl font-bold">Company Profile (coming soon)</h2>} />
+          
+                    <Route path="profile" element={<CompanyProfile />} />
         </Route>
 
         <Route

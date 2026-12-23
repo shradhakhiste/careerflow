@@ -24,3 +24,13 @@ export const closeJob = async (jobId) => {
   const { data } = await api.patch(`/jobs/${jobId}/close`);
   return data.job;
 };
+
+export const getRecruiterProfile = async () => {
+  const { data } = await api.get('/recruiters/profile');
+  return data.profile;
+};
+
+export const updateRecruiterProfile = async (payload) => {
+  const { data } = await api.put('/recruiters/profile', payload);
+  return data.profile;
+};

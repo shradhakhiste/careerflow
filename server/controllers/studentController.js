@@ -39,7 +39,7 @@ export const updateProfile = asyncHandler(async (req, res) => {
   const profile = await StudentProfile.findOneAndUpdate(
     { user: req.user._id },
     { $set: req.body },
-    { new: true, runValidators: true }
+    {returnDocument: 'after' , runValidators: true }
   );
 
   if (!profile) {
