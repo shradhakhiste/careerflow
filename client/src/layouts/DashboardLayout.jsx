@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
+import NotificationBell from '../components/NotificationBell.jsx';
 
 const DashboardLayout = ({ links }) => {
   const { user, logout } = useAuth();
@@ -58,6 +59,7 @@ const DashboardLayout = ({ links }) => {
           </div>
 
           <div className="flex items-center gap-4">
+             <NotificationBell />
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
