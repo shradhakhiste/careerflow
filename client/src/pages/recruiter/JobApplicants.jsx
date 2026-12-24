@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getJobApplicants, updateApplicationStatus } from '../../services/recruiterService.js';
+import ScheduleInterviewModal from '../../components/ScheduleInterviewModal.jsx';
 
 const statusStyles = {
   applied: 'bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300',
@@ -23,6 +24,7 @@ const canSetStatus = (current, next) => {
   if (current === next) return false;
   return (TRANSITIONS[current] || []).includes(next);
 };
+
 // Statuses the recruiter can set directly (interview_scheduled needs the interview form)
 const ACTIONABLE = ['shortlisted', 'rejected'];
 
@@ -33,6 +35,7 @@ const JobApplicants = () => {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [updatingId, setUpdatingId] = useState(null);
+  const [scheduling, setScheduling] = useState(null);
 
   const load = async () => {
     try {
@@ -124,12 +127,28 @@ const JobApplicants = () => {
                         {s}
                       </button>
                     ))}
+                    {app.status === 'shortlisted' && (
+                      <button
+                        onClick={() => setScheduling(app)}
+                        className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium transition"
+                      >
+                        Schedule
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      )}
+
+      {scheduling && (
+        <ScheduleInterviewModal
+          application={scheduling}
+          onClose={() => setScheduling(null)}
+          onScheduled={load}
+        />
       )}
     </div>
   );
