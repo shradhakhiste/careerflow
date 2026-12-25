@@ -26,7 +26,7 @@ const canSetStatus = (current, next) => {
 };
 
 // Statuses the recruiter can set directly (interview_scheduled needs the interview form)
-const ACTIONABLE = ['shortlisted', 'rejected'];
+const ACTIONABLE = ['shortlisted', 'selected','rejected'];
 
 const JobApplicants = () => {
   const { jobId } = useParams();
