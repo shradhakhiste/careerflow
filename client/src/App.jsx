@@ -16,6 +16,7 @@ import JobApplicants from './pages/recruiter/JobApplicants.jsx';
 import CompanyProfile from './pages/recruiter/CompanyProfile.jsx';
 import AdminRecruiters from './pages/admin/Recruiters.jsx';
 import AdminAnalytics from './pages/admin/Analytics.jsx';
+import StudentNotifications from './pages/student/Notifications.jsx';
 
 const App = () => {
   return (
@@ -34,6 +35,7 @@ const App = () => {
                   { to: '/student/jobs', label: 'Jobs' },
                   { to: '/student/applications', label: 'My Applications' },
                   { to: '/student/interviews', label: 'Interviews' },
+                                    { to: '/student/notifications', label: 'Notifications' },
                   { to: '/student/profile', label: 'Profile' },
                 ]}
               />
@@ -45,6 +47,7 @@ const App = () => {
           <Route path="applications" element={<StudentApplications />} />
           <Route path="interviews" element={<StudentInterviews />} />
           <Route path="profile" element={<StudentProfile />} />
+                    <Route path="notifications" element={<StudentNotifications />} />
         </Route>
 
         <Route
