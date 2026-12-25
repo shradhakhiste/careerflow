@@ -17,6 +17,7 @@ import CompanyProfile from './pages/recruiter/CompanyProfile.jsx';
 import AdminRecruiters from './pages/admin/Recruiters.jsx';
 import AdminAnalytics from './pages/admin/Analytics.jsx';
 import StudentNotifications from './pages/student/Notifications.jsx';
+import AdminStudents from './pages/admin/Students.jsx';
 
 const App = () => {
   return (
@@ -91,7 +92,7 @@ const App = () => {
           <Route index element={<AdminDashboard />} />
                     <Route path="recruiters" element={<AdminRecruiters />} />
                    <Route path="analytics" element={<AdminAnalytics />} />
-          <Route path="students" element={<h2 className="text-2xl font-bold">Students (next)</h2>} />
+                   <Route path="students" element={<AdminStudents />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" replace />} />

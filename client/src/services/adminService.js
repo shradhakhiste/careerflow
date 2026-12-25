@@ -24,3 +24,13 @@ export const getJobStats = async () => {
   const { data } = await api.get('/admin/analytics/job-wise');
   return data.jobStats;
 };
+
+export const getStudents = async () => {
+  const { data } = await api.get('/admin/students');
+  return data.students;
+};
+
+export const setStudentActive = async (studentId, isActive) => {
+  const { data } = await api.patch(`/admin/students/${studentId}/active`, { isActive });
+  return data.student;
+};
