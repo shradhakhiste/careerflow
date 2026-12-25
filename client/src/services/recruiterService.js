@@ -39,3 +39,7 @@ export const scheduleInterview = async (payload) => {
   const { data } = await api.post('/interviews', payload);
   return data.interview;
 };
+export const createRecruiterProfile = async (payload) => {
+  const { data } = await api.post('/recruiters/profile', payload);
+  return data.profile;
+};

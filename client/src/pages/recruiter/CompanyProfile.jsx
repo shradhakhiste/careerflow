@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getRecruiterProfile, updateRecruiterProfile } from '../../services/recruiterService.js';
+import { getRecruiterProfile, updateRecruiterProfile , createRecruiterProfile,} from '../../services/recruiterService.js';
 
 const inputClass =
   'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500';
@@ -15,11 +15,13 @@ const CompanyProfile = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
+    const [exists, setExists] = useState(false);
 
   useEffect(() => {
     const load = async () => {
       try {
         const profile = await getRecruiterProfile();
+                setExists(true);
         setForm({
           companyName: profile.companyName ?? '',
           website: profile.website ?? '',
@@ -28,6 +30,7 @@ const CompanyProfile = () => {
           phone: profile.phone ?? '',
         });
       } catch (err) {
+                setExists(false);
         setMessage({ type: 'error', text: err.response?.data?.message || 'Could not load profile' });
       } finally {
         setLoading(false);
@@ -47,10 +50,16 @@ const CompanyProfile = () => {
     setMessage({ type: '', text: '' });
 
     try {
-      await updateRecruiterProfile(form);
+            if (exists) {
+        await updateRecruiterProfile(form);
+      } else {
+        await createRecruiterProfile(form);
+        setExists(true);
+      }
       setMessage({ type: 'success', text: 'Company profile updated successfully' });
     } catch (err) {
       setMessage({ type: 'error', text: err.response?.data?.message || 'Could not save profile' });
+       setExists(false);
     } finally {
       setSaving(false);
     }
