@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
-import { getStudentProfile, updateStudentProfile } from '../../services/studentService.js';
+import {
+  getStudentProfile,
+  updateStudentProfile,
+  createStudentProfile,
+} from '../../services/studentService.js';
 
 const Field = ({ label, children }) => (
   <label className="block">
@@ -11,8 +15,11 @@ const Field = ({ label, children }) => (
 const inputClass =
   'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500';
 
+const BRANCHES = ['CSE', 'IT', 'ENTC', 'MECH', 'CIVIL', 'ELECTRICAL', 'OTHER'];
+
 const Profile = () => {
   const [form, setForm] = useState({
+    enrollmentNo: '',
     cgpa: '',
     branch: '',
     graduationYear: '',
@@ -21,6 +28,7 @@ const Profile = () => {
     resumeUrl: '',
   });
   const [loading, setLoading] = useState(true);
+  const [exists, setExists] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
@@ -28,7 +36,9 @@ const Profile = () => {
     const load = async () => {
       try {
         const profile = await getStudentProfile();
+        setExists(true);
         setForm({
+          enrollmentNo: profile.enrollmentNo ?? '',
           cgpa: profile.cgpa ?? '',
           branch: profile.branch ?? '',
           graduationYear: profile.graduationYear ?? '',
@@ -36,8 +46,9 @@ const Profile = () => {
           phone: profile.phone ?? '',
           resumeUrl: profile.resumeUrl ?? '',
         });
-      } catch (err) {
-        setMessage({ type: 'error', text: err.response?.data?.message || 'Could not load profile' });
+      } catch {
+        // No profile yet: show the create form (empty)
+        setExists(false);
       } finally {
         setLoading(false);
       }
@@ -55,16 +66,24 @@ const Profile = () => {
     setSaving(true);
     setMessage({ type: '', text: '' });
 
+    const payload = {
+      enrollmentNo: form.enrollmentNo,
+      cgpa: Number(form.cgpa),
+      branch: form.branch,
+      graduationYear: Number(form.graduationYear),
+      activeBacklogs: Number(form.activeBacklogs),
+      phone: form.phone,
+      resumeUrl: form.resumeUrl,
+    };
+
     try {
-      await updateStudentProfile({
-        cgpa: Number(form.cgpa),
-        branch: form.branch,
-        graduationYear: Number(form.graduationYear),
-        activeBacklogs: Number(form.activeBacklogs),
-        phone: form.phone,
-        resumeUrl: form.resumeUrl,
-      });
-      setMessage({ type: 'success', text: 'Profile updated successfully' });
+      if (exists) {
+        await updateStudentProfile(payload);
+      } else {
+        await createStudentProfile(payload);
+        setExists(true);
+      }
+      setMessage({ type: 'success', text: 'Profile saved successfully' });
     } catch (err) {
       setMessage({ type: 'error', text: err.response?.data?.message || 'Could not save profile' });
     } finally {
@@ -97,6 +116,16 @@ const Profile = () => {
         className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 shadow-sm space-y-6"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Field label="Enrollment number">
+            <input
+              name="enrollmentNo"
+              value={form.enrollmentNo}
+              onChange={handleChange}
+              className={inputClass}
+              required
+            />
+          </Field>
+
           <Field label="CGPA (0-10)">
             <input
               type="number"
@@ -114,7 +143,7 @@ const Profile = () => {
           <Field label="Branch">
             <select name="branch" value={form.branch} onChange={handleChange} className={inputClass} required>
               <option value="">Select branch</option>
-              {['CSE', 'IT', 'ENTC', 'MECH', 'CIVIL', 'ELECTRICAL', 'OTHER'].map((b) => (
+              {BRANCHES.map((b) => (
                 <option key={b} value={b}>{b}</option>
               ))}
             </select>
@@ -147,7 +176,14 @@ const Profile = () => {
           </Field>
 
           <Field label="Resume URL">
-            <input type="url" name="resumeUrl" value={form.resumeUrl} onChange={handleChange} className={inputClass} placeholder="https://..." />
+            <input
+              type="url"
+              name="resumeUrl"
+              value={form.resumeUrl}
+              onChange={handleChange}
+              className={inputClass}
+              placeholder="https://..."
+            />
           </Field>
         </div>
 

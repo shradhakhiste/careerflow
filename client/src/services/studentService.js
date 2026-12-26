@@ -33,3 +33,8 @@ export const updateStudentProfile = async (payload) => {
   const { data } = await api.put('/students/profile', payload);
   return data.profile;
 };
+
+export const createStudentProfile = async (payload) => {
+  const { data } = await api.post('/students/profile', payload);
+  return data.profile;
+};
